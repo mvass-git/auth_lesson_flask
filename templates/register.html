@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Реєстрація{% endblock %}
+
+{% block content %}
+  <section class="card form-card">
+    <p class="eyebrow">Форма вже готова</p>
+    <h1>Реєстрація</h1>
+
+    <form class="auth-form" action="{{ url_for('register') }}" method="post">
+      <label>
+        <span>Повне ім'я</span>
+        <input type="text" name="full_name" placeholder="Наприклад, Anna Kovalenko" required />
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" placeholder="student@example.com" required />
+      </label>
+
+      <label>
+        <span>Пароль</span>
+        <input type="password" name="password" minlength="6" required />
+      </label>
+
+      <label>
+        <span>Вік</span>
+        <input type="number" name="age" min="10" max="120" required />
+      </label>
+
+      <fieldset>
+        <legend>Напрямок навчання</legend>
+        <label class="inline-option">
+          <input type="radio" name="track" value="frontend" required />
+          <span>Frontend</span>
+        </label>
+        <label class="inline-option">
+          <input type="radio" name="track" value="backend" />
+          <span>Backend</span>
+        </label>
+        <label class="inline-option">
+          <input type="radio" name="track" value="fullstack" />
+          <span>Fullstack</span>
+        </label>
+      </fieldset>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="newsletter" value="yes" />
+        <span>Хочу отримувати навчальну розсилку</span>
+      </label>
+
+      <button type="submit">Зареєструватися</button>
+    </form>
+  </section>
+{% endblock %}

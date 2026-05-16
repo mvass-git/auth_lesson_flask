@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Головна{% endblock %}
+
+{% block content %}
+  <section class="hero card">
+    <div>
+      <p class="eyebrow">Каркас уроку</p>
+      <h1>Реєстрація та автентифікація</h1>
+      <p class="lead">
+        У цій версії вся розмітка вже готова, а Python-логіку потрібно
+        поступово дописати на уроці.
+      </p>
+    </div>
+
+    <div class="callout">
+      <h2>Що треба реалізувати</h2>
+      <ul>
+        <li>створення користувача;</li>
+        <li>перевірка логіну і пароля;</li>
+        <li>збереження `user_id` у session;</li>
+        <li>захист сторінки профілю;</li>
+        <li>logout.</li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}

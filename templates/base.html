@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Flask Auth Lesson{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="{{ url_for('home') }}">Auth Scaffold</a>
+
+      <nav class="nav">
+        <a href="{{ url_for('home') }}">Головна</a>
+        {% if g.user %}
+          <a href="{{ url_for('profile') }}">Профіль</a>
+          <form action="{{ url_for('logout') }}" method="post">
+            <button type="submit" class="ghost-button">Вийти</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('register') }}">Реєстрація</a>
+          <a href="{{ url_for('login') }}">Логін</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    <main class="page">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <section class="flash-stack">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

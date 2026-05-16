@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Логін{% endblock %}
+
+{% block content %}
+  <section class="card form-card">
+    <p class="eyebrow">Форма вже готова</p>
+    <h1>Логін</h1>
+
+    <form class="auth-form" action="{{ url_for('login') }}" method="post">
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" placeholder="student@example.com" required />
+      </label>
+
+      <label>
+        <span>Пароль</span>
+        <input type="password" name="password" required />
+      </label>
+
+      <button type="submit">Увійти</button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Профіль{% endblock %}
+
+{% block content %}
+  <section class="hero card">
+    <div>
+      <p class="eyebrow">Захищена сторінка</p>
+      <h1>Профіль користувача</h1>
+      <p class="lead">
+        Якщо логіка уроку реалізована правильно, гості не повинні бачити цю сторінку.
+      </p>
+    </div>
+
+    <div class="profile-card">
+      <h2>{{ user["full_name"] }}</h2>
+      <dl class="profile-grid">
+        <div>
+          <dt>Email</dt>
+          <dd>{{ user["email"] }}</dd>
+        </div>
+        <div>
+          <dt>Вік</dt>
+          <dd>{{ user["age"] }}</dd>
+        </div>
+        <div>
+          <dt>Напрямок</dt>
+          <dd>{{ user["track"] }}</dd>
+        </div>
+        <div>
+          <dt>Розсилка</dt>
+          <dd>{{ "Так" if user["newsletter"] else "Ні" }}</dd>
+        </div>
+        <div>
+          <dt>Створено</dt>
+          <dd>{{ user["created_at"] }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+{% endblock %}
